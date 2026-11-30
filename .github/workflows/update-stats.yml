@@ -1,0 +1,87 @@
+name: Update GitHub Stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-stats.yml"
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # GitHub Stats (Dark & Light)
+      - name: Generate GitHub Stats (Dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: "username=Bilhao&show_icons=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&hide_border=true&count_private=true"
+          path: profile/stats-dark.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate GitHub Stats (Light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: "username=Bilhao&show_icons=true&bg_color=ffffff&title_color=0969da&text_color=24292f&icon_color=0969da&hide_border=true&count_private=true"
+          path: profile/stats-light.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # Top Languages (Dark & Light)
+      - name: Generate Top Languages (Dark)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=Bilhao&layout=compact&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&hide_border=true"
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate Top Languages (Light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=Bilhao&layout=compact&bg_color=ffffff&title_color=0969da&text_color=24292f&hide_border=true"
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # GitHub Streak (Dark & Light)
+      - name: Generate GitHub Streak (Dark)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: "user=Bilhao&theme=github-dark-blue&hide_border=true"
+          path: profile/streak-dark.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Generate GitHub Streak (Light)
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: "user=Bilhao&theme=default&hide_border=true"
+          path: profile/streak-light.svg
+          token: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # Commit & Push generated SVGs
+      - name: Commit generated SVGs
+        run: |
+          git config user.name "Rafael Bilhão"
+          git config user.email "rafaelr.bilhao@gmail.com"
+          git add profile/*.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update GitHub stats SVGs"
+            git push
+          fi

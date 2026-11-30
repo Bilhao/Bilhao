@@ -22,25 +22,25 @@ Biomedical Engineering student at **Instituto Superior Técnico (ULisboa)** with
 
 <!-- GitHub Stats -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-eight-theta.vercel.app/api?username=Bilhao&show_icons=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&hide_border=true&count_private=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-eight-theta.vercel.app/api?username=Bilhao&show_icons=true&bg_color=ffffff&title_color=0969da&text_color=24292f&icon_color=0969da&hide_border=true&count_private=true">
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api?username=Bilhao&show_icons=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&icon_color=58a6ff&hide_border=true&count_private=true" height="165" alt="GitHub Stats" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg">
+  <img src="./profile/stats-dark.svg" height="165" alt="GitHub Stats" />
 </picture>
 
 <!-- Top Languages -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=Bilhao&layout=compact&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&hide_border=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=Bilhao&layout=compact&bg_color=ffffff&title_color=0969da&text_color=24292f&hide_border=true">
-  <img src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=Bilhao&layout=compact&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9&hide_border=true" height="165" alt="Top Languages" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg">
+  <img src="./profile/top-langs-dark.svg" height="165" alt="Top Languages" />
 </picture>
 
 <br/>
 
 <!-- GitHub Streak -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=Bilhao&theme=github-dark-blue&hide_border=true">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=Bilhao&theme=default&hide_border=true">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Bilhao&theme=github-dark-blue&hide_border=true" alt="GitHub Streak" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/streak-light.svg">
+  <img src="./profile/streak-dark.svg" alt="GitHub Streak" />
 </picture>
 
 </div>
